@@ -248,3 +248,11 @@ document.querySelector('#sendMessage').addEventListener('submit', function (e) {
     this.firstElementChild.value = '';
     socket.emit('message', { message });
 });
+
+// Copy game link button in gameZone
+document.querySelector('#copyGameLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelector('#gameLink').select();
+    document.execCommand('copy');
+});
+

@@ -69,6 +69,12 @@ function showCanvasArea() {
     document.body.append(sketchpad);
     sketchpad.addEventListener('load', async () => {
         document.body.append(canvas);
+        // Preserve the game link from settings page
+        const settingsGameLink = document.querySelector('#settings #gameLink');
+        const gameZoneGameLink = document.querySelector('#gameZone #gameLink');
+        if (settingsGameLink && gameZoneGameLink) {
+            gameZoneGameLink.value = settingsGameLink.value;
+        }
         animateCSS('#settings>div', 'fadeOutLeft');
         animateCSS('#settings>div:nth-of-type(2)', 'fadeOutRight');
         document.querySelector('#gameZone').classList.remove('d-none');
